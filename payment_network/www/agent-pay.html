@@ -63,7 +63,7 @@ body{background:#f4f6f8}
  var SVCS=null, FORM={svc:null,amount:"",ref:"",key:null}, POLL=null, QT=null, SENDING=false;
  var $=function(i){return document.getElementById(i)};
  function esc(s){var d=document.createElement("div");d.textContent=s==null?"":s;return d.innerHTML}
- function money(n){return (Number(n)||0).toLocaleString("ar-EG",{maximumFractionDigits:2})}
+ function money(n){return (Number(n)||0).toLocaleString("ar-EG-u-nu-latn",{maximumFractionDigits:2})}
  function m2(n){return money(n)+" "+(ME&&ME.currency?ME.currency:"")}
  function uuid(){
   try{if(window.crypto&&crypto.randomUUID)return crypto.randomUUID()}catch(e){}
