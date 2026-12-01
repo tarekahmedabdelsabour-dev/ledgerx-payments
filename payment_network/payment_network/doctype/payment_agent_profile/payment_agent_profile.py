@@ -83,7 +83,7 @@ class PaymentAgentProfile(Document):
 		frappe.db.set_value(self.doctype, self.name, {"device_id": pending, "pending_device_id": None})
 		audit.log("Device approved", self.doctype, self.name, {"device_id": pending})
 
-	@frappe.whitelist()
+	@frappe.whitelist(methods=["POST"])
 	def unlock(self):
 		from payment_network import permissions
 		from payment_network.engine import audit
